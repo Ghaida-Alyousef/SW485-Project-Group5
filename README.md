@@ -98,6 +98,22 @@ Both models use the same target definition, train/test split, cross-validation f
 | `Supervised_Learning/plots/` | Evaluation plots for both models |
 | `docs/task_distribution.md` | Individual responsibilities, handoffs, deadlines, and learning reflections |
 
+## Phase 2 Repository Structure
+
+| Path | Purpose |
+| --- | --- |
+| `Phase2_Unsupervised_Learning.ipynb` | K-Means and GMM clustering, comparison, segment profiles and integration with Phase 1 predictions |
+| `Unsupervised_Learning/clustered_data.csv` | Final K-Means segment (`cluster`) for every booking, keyed by `row_id` |
+| `Unsupervised_Learning/clustering_results/` | Metrics, GMM labels, segment profiles and plots |
+| `Generative_AI/Phase2_Generative_AI.ipynb` | Model selection, Template 1 and Template 2 design, testing, comparison and ethics |
+| `Generative_AI/prompts/`, `Generative_AI/template2.py` | The two prompt templates used by the dashboard |
+| `Generative_AI/api_config_template.py` | Shared Gemini model and generation settings (no keys) |
+| `Generative_AI/example_outputs/` | Saved prompts and Gemini responses for the three test cases |
+| `Generative_AI/docs/prompt_design_rationale.md` | Template 2 design, evaluation rubric and template selection |
+| `Dashboard/` | Streamlit app: `app.py` (entry point), `pipeline.py` (integration), page modules and `requirements.txt` |
+| `docs/interface_contract.md` | Files and functions each part provides to the dashboard |
+| `.streamlit/` | Dashboard theme and an example secrets file |
+
 ## How to Run
 
 1. Open `Supervised_Learning/Phase1_Supervised_Learning.ipynb` in Google Colab or Jupyter and run all cells. If the local data file is not found, the notebook reads it directly from this GitHub repository.
@@ -105,22 +121,68 @@ Both models use the same target definition, train/test split, cross-validation f
 
 The results in this repository were produced in Google Colab with scikit-learn 1.6.1 and random seed 42. The Random Forest hyperparameter search takes about 35 minutes on a free Colab session. Running on a different computer can produce slightly different cross-validation folds.
 
-## Phase 2 Plan
+For Phase 2, run `Phase2_Unsupervised_Learning.ipynb` from the repository root and `Generative_AI/Phase2_Generative_AI.ipynb` from the `Generative_AI` folder. Without a `GEMINI_API_KEY`, the Generative AI notebook displays the saved outputs instead of calling the API. See [Dashboard](#dashboard) to run the app.
+
+## Phase 2 Overview
 
 **Handbook deadline: December 3, 2026.**
 
-- Compare at least two clustering methods, interpret passenger segments, and explain their integration with supervised predictions.
-- Integrate Generative AI to turn model outputs into executive briefings and tailored intervention suggestions.
-- Build an interactive dashboard with supported scenario controls, confidence information, key driver charts, and executive KPI summaries.
-- Document prompt design, testing, limitations, and the final interface link.
+Phase 2 connects three parts into one decision-support flow for the CCO:
 
-Phase 2 roles will be assigned separately. All members must participate in at least one ML component across the project, and role rotation is recommended by the handbook.
+```
+booking inputs ──► Random Forest prediction + confidence ──► K-Means passenger segment ──► Gemini executive briefing
+```
+
+| Part | Result | Main files |
+| --- | --- | --- |
+| A. Unsupervised learning | K-Means (k = 7) chosen over GMM (k = 5): Silhouette 0.159 vs 0.096, Davies–Bouldin 1.63 vs 2.76. Seven named passenger segments, from "Top market (Australia)" (5.4% completion) to "Extra-service lovers" (23.8%). | `Phase2_Unsupervised_Learning.ipynb`, `Unsupervised_Learning/` |
+| B. Generative AI | Two prompt templates tested on the same three held-out bookings with Gemini 3.6 Flash. T1 (Structured Executive Briefing) is the default dashboard briefing. T2 v1.1 (Segment-Aware Action Plan) is an optional view that needs review before use. | `Generative_AI/` |
+| C. Dashboard | Streamlit app with executive KPIs, key driver charts, segment analytics and a scenario page that runs the full pipeline for one booking. | `Dashboard/` |
 
 ## Dashboard
-The dashboard link will be added here in Phase 2.
+
+**Live dashboard:** _link to be added after deployment on Streamlit Community Cloud_
+
+### What the dashboard shows
+
+| Page | Content |
+| --- | --- |
+| Executive Overview | Booking and completion KPIs, and completion by channel, trip type, lead time and origin. The sidebar filters apply to every chart. |
+| Scenario Analysis | **The integrated pipeline.** Enter a booking, or load one of the 10,011 held-out test bookings. The page shows the completion probability against the 0.19 threshold, the likelihood tier and three kinds of confidence information: agreement between the 300 trees, the observed completion rate of held-out bookings with a similar score, and the model's test ROC-AUC, precision and recall. It also shows the booking's K-Means segment and a Gemini briefing (T1 or T2) generated from these values. The exact prompt is shown under the briefing. |
+| Key Booking Drivers | Random Forest permutation importance (global), and the observed completion rate for any selected feature |
+| Passenger Segmentation | Segment sizes, completion rates, characteristics heatmap, PCA map and a per-segment profile |
+
+### How the parts are integrated
+
+The integration logic is in `Dashboard/pipeline.py`. The files and fields each part provides are listed in [docs/interface_contract.md](docs/interface_contract.md).
+
+- **Prediction.** Phase 1 saved the tuned hyperparameters, not a model file, so the dashboard retrains the Random Forest on the same training rows when it starts. This takes about 10–30 seconds and only happens on the first visit. The retrained model gives a test ROC-AUC of 0.782, the same as Phase 1, and the same decision for 99.2% of test bookings. The small differences come from the scikit-learn version. The sidebar's *Pipeline checks* panel shows these numbers.
+- **Encoding.** A new booking is encoded with the Phase 1 transformations, re-created from the training rows: frequency encoding for route and origin, standardisation and one-hot encoding. The app checks that these transformations reproduce `Dataset/preprocessed_data.csv` exactly.
+- **Segment.** The booking is assigned to the nearest K-Means centroid in the clustering space. This reproduces the saved cluster labels for 99.99% of the 50,000 bookings.
+- **Briefing.** The prompt placeholders are built in the same format as `Phase2_Generative_AI.ipynb`, and T1 and T2 use the same model settings. Gemini is only called when the user clicks *Generate briefing*. To keep costs low, the dashboard defaults to `gemini-3.1-flash-lite`, the cheapest Gemini text model available to new API keys. Part B evaluated the templates with `gemini-3.6-flash`, which can be selected by setting `GEMINI_MODEL`.
+
+### Run the dashboard locally
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r Dashboard/requirements.txt
+streamlit run Dashboard/app.py
+```
+
+The dashboard works without an API key: every chart and prediction is shown, and the briefing section displays the prompt it would send. To enable live briefings, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` (or `.env.example` to `.env`) and add a free `GEMINI_API_KEY` from [Google AI Studio](https://aistudio.google.com/apikey). The copies (`secrets.toml` and `.env`) are git-ignored. Never put a real key in the `.example` files, because those are committed.
+
+### Deploy on Streamlit Community Cloud
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with a GitHub account that can access this repository.
+2. Choose **Create app**, then **Deploy a public app from GitHub**. Select this repository, the `main` branch and the main file path `Dashboard/app.py`.
+3. Under **Advanced settings**, choose Python 3.12 and paste `GEMINI_API_KEY = "…"` into **Secrets**. The key is stored by Streamlit and never committed to the repository.
+4. Deploy, then put the app URL in the *Live dashboard* line above.
 
 ## Collaboration and Assistive Tools
 
 Each member is responsible for documenting and interpreting her own work and reviewing the full pipeline. One designated member will submit the GitHub link through LMS.
+
+Claude Code (Anthropic) assisted with the Phase 2 dashboard integration: `Dashboard/pipeline.py`, the scenario page, the interface contract, deployment files and the dashboard sections of this README. The integration owner reviewed and tested this work.
 
 ChatGPT was used to help organize and draft these two Markdown documents from the supplied project handbook, approved domain information, and team role allocation. The team must review and adapt this draft to reflect its own reasoning, verify dataset claims, and complete implementation and personal reflections. This disclosure follows the handbook's requirement to explain assistive tool use; it is not a record of completed analysis.
