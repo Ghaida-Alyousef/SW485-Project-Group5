@@ -41,7 +41,7 @@ Each step depends only on the files listed below. If you change one of them, kee
 | `Unsupervised_Learning/clustered_data.csv` | `row_id`, the 23 feature columns as in `preprocessed_data.csv`, `cluster` (final K-Means label) | Segment filter and charts; K-Means centroids for assigning new scenarios |
 | `Unsupervised_Learning/clustering_results/segment_profiles.csv` | `segment`, `name`, `bookings`, `share_pct`, `completion_rate`, `median_purchase_lead`, `median_length_of_stay`, `mean_passengers`, `extra_baggage_rate`, `preferred_seat_rate`, `meal_rate` | Segment card and the `segment_profile` prompt text |
 
-**Clustering space.** Same 23 features, with `route` and `booking_origin` re-standardised over all 50,000 rows (Section 2 of `Phase2_Unsupervised_Learning.ipynb`). A new booking is assigned to the nearest centroid, where each centroid is the mean of its cluster in that space. This reproduces the saved labels for 99.99% of bookings. If the final clustering changes, re-export both files. No other change is needed.
+**Clustering space.** Same 23 features, with `route` and `booking_origin` re-standardised over all 50,000 rows (Section 2 of `Unsupervised_Learning/Phase2_Unsupervised_Learning.ipynb`). A new booking is assigned to the nearest centroid, where each centroid is the mean of its cluster in that space. This reproduces the saved labels for 99.99% of bookings. If the final clustering changes, re-export both files. No other change is needed.
 
 ## 4. Part B: Generative AI
 
