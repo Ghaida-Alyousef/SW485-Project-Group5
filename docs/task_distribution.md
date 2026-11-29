@@ -1,11 +1,14 @@
-# Phase 1 Task Distribution — Group 5
+# Task Distribution — Group 5
 
 **Project:** CCO Flight Booking & Passenger Advisory Dashboard  
 **Course:** SWE485 — Selected Topics in Software Engineering  
 **Repository:** `SW485-Project-Group5`  
-**Official Phase 1 deadline:** October 22, 2026
+**Official Phase 1 deadline:** October 22, 2026  
+**Official Phase 2 deadline:** December 3, 2026
 
-## Confirmed Role Allocation
+This document covers Phase 1 first and then [Phase 2](#phase-2-task-distribution).
+
+## Phase 1 Confirmed Role Allocation
 
 | Member | Student Name | Student ID | Assigned Role |
 | --- | --- | --- | --- |
@@ -16,7 +19,7 @@
 | E | ريم العليان | 444203000 | Supervised Model 2 and evaluation results |
 | F | يمنى سعدالدين بيطار | 444204759 | Comparative analysis |
 
-## Responsibilities and Deliverables
+## Phase 1 Responsibilities and Deliverables
 
 ### Member A — غيداء اليوسف
 
@@ -85,7 +88,7 @@
 
 **Deliverables:** Model comparison, error analysis, final recommendation, Phase 2 integration steps, and the EDA insights section.
 
-## Handoffs and Shared Evaluation Requirements
+## Phase 1 Handoffs and Shared Evaluation Requirements
 
 | Handoff | Required Information |
 | --- | --- |
@@ -98,7 +101,7 @@
 
 Suggested result filenames are `model1_metrics.csv`, `model2_metrics.csv`, `model1_predictions.csv`, and `model2_predictions.csv` under `evaluation_results/`. These are planned outputs, not existing results. Prediction files should retain a consistent held-out record identifier so Member F can compare errors on the same records.
 
-## Proposed Internal Schedule
+## Phase 1 Proposed Internal Schedule
 
 Only the October 22 deadline is specified by the handbook. The dates below are suggested coordination dates and must be agreed by the team.
 
@@ -113,6 +116,82 @@ Only the October 22 deadline is specified by the handbook. The dates below are s
 | Designated LMS submitter — to be assigned | Submit the GitHub link | October 22, 2026 |
 
 Members D and E can prepare model code while preprocessing is underway. Member F can draft comparison criteria early, but performance conclusions depend on actual results.
+
+## Phase 2 Task Distribution
+
+**Official Phase 2 deadline:** December 3, 2026
+
+Roles were rotated from Phase 1, so every member worked on a different component. Every member has an ML component across the two phases.
+
+### Phase 2 Role Allocation
+
+| Member | Student Name | Student ID | Assigned Role |
+| --- | --- | --- | --- |
+| A | غلا آل الشيخ | 444200226 | Unsupervised learning, algorithm 1 (K-Means) |
+| B | منار بن دحمان | 444204602 | Unsupervised learning, algorithm 2 (GMM) and comparison |
+| C | أميرة السيف | 444200329 | Generative AI setup and Template 1 |
+| D | غيداء اليوسف | 444200315 | Generative AI, Template 2 and analysis |
+| E | ريم العليان | 444203000 | Dashboard visual analytics |
+| F | يمنى سعدالدين بيطار | 444204759 | Lead reviewer and dashboard integration |
+
+### Member A — غلا آل الشيخ
+
+- Prepare the data: remove the class label and scale the features.
+- Implement K-Means and determine the optimal k (elbow plot, silhouette).
+- Compute silhouette, Davies-Bouldin and WCSS.
+- Write the clustering rationale and algorithm justification.
+- Produce `clustered_data.csv`, which every other part depends on.
+
+### Member B — منار بن دحمان
+
+- Implement a second algorithm with a different assumption about cluster shape (GMM).
+- Compute the same metrics, plus BCubed precision and recall (optional).
+- Compare the two algorithms and choose one with a justification.
+- Make the visualizations: PCA/t-SNE projection, cluster size distribution and feature importance per cluster.
+- Write the cluster profiles and `cluster_profiles.txt`, the domain meaning of each group and the integration proposal.
+
+### Member C — أميرة السيف
+
+- Choose the model and set up the API, with safe key handling and `api_config_template.py` (no keys).
+- Write the `.gitignore` entries for keys.
+- Design and document Template 1: name and ID, use case, rationale, structure with placeholders, example input and output, and assumptions and limitations.
+- Test Template 1 on at least 3 examples from the dataset.
+
+### Member D — غيداء اليوسف
+
+- Design and document Template 2 with the same documentation fields.
+- Test it on at least 3 examples.
+- Run the comparison: relevance, completeness, clarity, personalization, safety and hallucinations.
+- Compute the quantitative metrics (response length, keyword alignment, Flesch-Kincaid readability, simulated user preference).
+- Choose the best template with a justification, and write the ethics and limitations section.
+- Write `Generative_AI/docs/prompt_design_rationale.md`.
+
+### Member E — ريم العليان
+
+- Build the interactive components: scenario sliders and filters, prediction confidence display, key driver charts and executive KPI summary cards.
+- Build the cluster segmentation view, with a chart of how the clusters relate to booking or passenger behavior.
+- Design the layout for an executive audience (clear, uncluttered).
+- Take screenshots for the documentation.
+
+### Member F — يمنى سعدالدين بيطار
+
+- Define the interface contract on day one, so the other members know which files and functions the dashboard needs (`docs/interface_contract.md`).
+- Build the Streamlit app core: load the best Phase 1 model, the cluster labels and the GenAI call, and connect them in one flow: user inputs, prediction with confidence, cluster assignment, GenAI briefing (`Dashboard/pipeline.py`).
+- Deploy the dashboard on Streamlit Community Cloud, with the API key in secrets rather than in the repository.
+- Update the README with the UI link, the dashboard setup and the visual analytics integration.
+- Review every notebook, check that it runs top to bottom on a fresh kernel, and check that the repository matches the handbook structure.
+- Submit the GitHub link on LMS.
+
+### Phase 2 Handoffs and Deadlines
+
+| Handoff | Content | Needed by |
+| --- | --- | --- |
+| A → B, C, D, E, F | `Unsupervised_Learning/clustered_data.csv` (segment for every booking, keyed by `row_id`) | November 13, 2026 |
+| B → C, D, E, F | `cluster_profiles.txt` and `segment_profiles.csv` (segment names and descriptions) | Before the prompt templates |
+| C → D, F | Template 1, `api_config_template.py` and the three shared test cases | Before Template 2 testing |
+| D → F | Template 2 (`template2.py`) and the recommended template | Before dashboard integration |
+| E ↔ F | Dashboard pages and shared data loading | Before deployment |
+| All | Final review and submission | December 3, 2026 |
 
 ## Individual Learning Reflections
 
@@ -133,8 +212,10 @@ Copy this template once for each member and replace the prompts with an individu
 
 All members contribute to documentation, interpretation, integration, and final review. Each member should understand the complete pipeline and record her actual contributions rather than relying only on this planned allocation.
 
-The handbook requires every member to participate in at least one ML component across the project. Phase 2 allocation must therefore include an ML role for anyone whose Phase 1 work did not satisfy that requirement. Phase 2 roles are not assigned by this document.
+The handbook requires every member to participate in at least one ML component across the project. Phase 2 allocation must therefore include an ML role for anyone whose Phase 1 work did not satisfy that requirement. The Phase 2 roles are listed in [Phase 2 Task Distribution](#phase-2-task-distribution).
 
 ## Assistive Tool Use
 
 ChatGPT assisted with organizing and drafting the README and this task distribution document from the team's supplied materials and confirmed allocation. Each member must review the relevant content, contribute her own reasoning and technical work, and write her own learning reflection. Record any further assistive tool use accurately in the final submission.
+
+For Phase 2, an AI coding assistant helped draft the Phase 2 section of this document from the role list the team agreed on. The team reviewed it against the actual work.

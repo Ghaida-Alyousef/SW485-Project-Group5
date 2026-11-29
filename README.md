@@ -9,16 +9,18 @@
 
 Names are retained in Arabic as provided in the group sheet to avoid guessing official English spellings.
 
-| Role | Student Name | Student ID | Phase 1 Responsibility |
-| --- | --- | --- | --- |
-| A | غيداء اليوسف | 444200315 | Part A documentation and repository setup |
-| B | غلا آل الشيخ | 444200226 | Data inspection and exploratory data analysis |
-| C | أميرة السيف | 444200329 | Preprocessing and feature engineering |
-| D | منار بن دحمان | 444204602 | Supervised Model 1 |
-| E | ريم العليان | 444203000 | Supervised Model 2 and evaluation results |
-| F | يمنى سعدالدين بيطار | 444204759 | Comparative analysis and final recommendation |
+Roles were rotated between the phases, so the member letters differ.
 
-The detailed responsibilities, planned internal deadlines, and learning reflection template are in [docs/task_distribution.md](docs/task_distribution.md).
+| Student Name | Student ID | Phase 1 Responsibility | Phase 2 Responsibility |
+| --- | --- | --- | --- |
+| غيداء اليوسف | 444200315 | A: Part A documentation and repository setup | D: Generative AI, Template 2 and template comparison |
+| غلا آل الشيخ | 444200226 | B: Data inspection and exploratory data analysis | A: Unsupervised learning, K-Means (algorithm 1) |
+| أميرة السيف | 444200329 | C: Preprocessing and feature engineering | C: Generative AI setup and Template 1 |
+| منار بن دحمان | 444204602 | D: Supervised Model 1 | B: Unsupervised learning, GMM (algorithm 2) and comparison |
+| ريم العليان | 444203000 | E: Supervised Model 2 and evaluation results | E: Dashboard visual analytics |
+| يمنى سعدالدين بيطار | 444204759 | F: Comparative analysis and final recommendation | F: Lead reviewer and dashboard integration |
+
+The detailed responsibilities, handoffs, deadlines, and learning reflection template for both phases are in [docs/task_distribution.md](docs/task_distribution.md).
 
 ## Project Overview and Motivation
 
@@ -102,7 +104,7 @@ Both models use the same target definition, train/test split, cross-validation f
 
 | Path | Purpose |
 | --- | --- |
-| `Phase2_Unsupervised_Learning.ipynb` | K-Means and GMM clustering, comparison, segment profiles and integration with Phase 1 predictions |
+| `Unsupervised_Learning/Phase2_Unsupervised_Learning.ipynb` | K-Means and GMM clustering, comparison, segment profiles and integration with Phase 1 predictions |
 | `Unsupervised_Learning/clustered_data.csv` | Final K-Means segment (`cluster`) for every booking, keyed by `row_id` |
 | `Unsupervised_Learning/clustering_results/` | Metrics, GMM labels, segment profiles and plots |
 | `Generative_AI/Phase2_Generative_AI.ipynb` | Model selection, Template 1 and Template 2 design, testing, comparison and ethics |
@@ -121,7 +123,7 @@ Both models use the same target definition, train/test split, cross-validation f
 
 The results in this repository were produced in Google Colab with scikit-learn 1.6.1 and random seed 42. The Random Forest hyperparameter search takes about 35 minutes on a free Colab session. Running on a different computer can produce slightly different cross-validation folds.
 
-For Phase 2, run `Phase2_Unsupervised_Learning.ipynb` from the repository root and `Generative_AI/Phase2_Generative_AI.ipynb` from the `Generative_AI` folder. Without a `GEMINI_API_KEY`, the Generative AI notebook displays the saved outputs instead of calling the API. See [Dashboard](#dashboard) to run the app.
+For Phase 2, the clustering notebook is `Unsupervised_Learning/Phase2_Unsupervised_Learning.ipynb`. Its saved outputs are the final segments that the Generative AI part and the dashboard use. Rerunning it with different library versions can change the clusters, so it does not need to be rerun. Run `Generative_AI/Phase2_Generative_AI.ipynb` from the `Generative_AI` folder. Without a `GEMINI_API_KEY`, the Generative AI notebook displays the saved outputs instead of calling the API. See [Dashboard](#dashboard) to run the app.
 
 ## Phase 2 Overview
 
@@ -181,8 +183,14 @@ The dashboard works without an API key: every chart and prediction is shown, and
 
 ## Collaboration and Assistive Tools
 
-Each member is responsible for documenting and interpreting her own work and reviewing the full pipeline. One designated member will submit the GitHub link through LMS.
+Each member is responsible for documenting and interpreting her own work and reviewing the full pipeline. One designated member submits the GitHub link through LMS.
 
-Claude Code (Anthropic) assisted with the Phase 2 dashboard integration: `Dashboard/pipeline.py`, the scenario page, the interface contract, deployment files and the dashboard sections of this README. The integration owner reviewed and tested this work.
+The handbook asks every group to explain any assistive tools it used. We used them as follows:
 
-ChatGPT was used to help organize and draft these two Markdown documents from the supplied project handbook, approved domain information, and team role allocation. The team must review and adapt this draft to reflect its own reasoning, verify dataset claims, and complete implementation and personal reflections. This disclosure follows the handbook's requirement to explain assistive tool use; it is not a record of completed analysis.
+| Tool | Used for |
+| --- | --- |
+| ChatGPT | Organizing and drafting the Phase 1 README and the Phase 1 task distribution from the handbook, the approved domain information and the team's role allocation |
+| Codex | Phase 2 Template 2 work: prompt revisions, the reproducible baseline evaluation, rubric drafting and local verification |
+| An AI coding assistant | Phase 2 dashboard integration (`Dashboard/pipeline.py`, the scenario page, the interface contract, deployment files and the dashboard sections of this README), the Phase 2 task distribution, and organizing Member D's existing material into sections 5–10 of the Generative AI notebook and into `prompt_design_rationale.md` |
+
+**All AI-generated content was reviewed and revised by the team.** Each member checked and corrected the parts that describe her own work, and the analysis, results, conclusions and personal reflections are the team's own. Google Gemini is part of the system itself (it writes the executive briefings) and is documented in the Generative AI notebook.

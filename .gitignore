@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# API keys for the Generative AI part (see Generative_AI/api_config_template.py)
+.env.*
+!.env.example
+*.key
+api_keys.*
+Generative_AI/api_config.py
+Generative_AI/secrets/
