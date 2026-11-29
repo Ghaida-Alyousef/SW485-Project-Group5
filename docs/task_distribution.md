@@ -218,4 +218,4 @@ The handbook requires every member to participate in at least one ML component a
 
 ChatGPT assisted with organizing and drafting the README and this task distribution document from the team's supplied materials and confirmed allocation. Each member must review the relevant content, contribute her own reasoning and technical work, and write her own learning reflection. Record any further assistive tool use accurately in the final submission.
 
-For Phase 2, Claude Code (Anthropic) helped draft the Phase 2 section of this document from the role list the team agreed on. The team reviewed it against the actual work.
+For Phase 2, an AI coding assistant helped draft the Phase 2 section of this document from the role list the team agreed on. The team reviewed it against the actual work.

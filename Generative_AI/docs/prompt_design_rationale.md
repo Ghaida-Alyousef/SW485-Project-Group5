@@ -141,7 +141,7 @@ A general instruction about causality was insufficient to prevent specific unsup
 
 Gemini produced the archived responses. Codex assisted with prompt revisions, reproducible baseline evaluation, rubric drafting, notebook integration, and local verification. The qualitative scores and preferences are analytical judgments generated for this review and require independent review before use as study results.
 
-Claude Code assisted with consolidating this document: the Template 1, domain knowledge, lessons learned and references sections were drafted from the team's notebook and results, and reviewed by the team.
+An AI coding assistant helped consolidate this document: the Template 1, domain knowledge, lessons learned and references sections were drafted from the team's notebook and results, and reviewed by the team.
 
 ## References
 
