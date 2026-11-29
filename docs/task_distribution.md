@@ -208,11 +208,26 @@ Each summary was written by the member, except Member F's, which describes the i
 
 ## Individual Learning Reflections
 
-Reflections will be written at the end of the project and included in the final report, as required in Section 3.1 of the handbook.
+Section 3.1 of the handbook asks each member to reflect on her learning. Members A to E wrote their own reflections. Member F's was drafted with the AI assistant from her recorded work, then reviewed and approved by her.
 
-### Reflection Template
+### Phase 2 Reflections
 
-Copy this template once for each member and replace the prompts with an individual account:
+**Ghala (Member A):** Through this task, Ghala learned how to prepare and preprocess data for unsupervised learning, implement K-Means clustering, and evaluate clustering quality using different metrics. She also gained a better understanding of how to determine the optimal number of clusters and justify algorithm selection.
+
+**Manar (Member B):** Manar gained experience implementing and comparing clustering algorithms with different assumptions. She learned how to interpret clustering results, evaluate cluster quality, visualize patterns, and translate data into meaningful groups with real-world implications.
+
+**Amira (Member C):** Amira learned how to integrate Generative AI into a project through API configuration and secure key management. She also gained experience in prompt engineering, designing structured prompt templates, and testing how different inputs influence AI-generated responses.
+
+**Ghaida (Member D):** Ghaida developed her understanding of prompt engineering and learned how to evaluate Generative AI outputs using both qualitative and quantitative metrics. She also gained awareness of AI limitations, ethical considerations, and the importance of identifying hallucinations and ensuring reliable responses.
+
+**Reem (Member E):** Reem gained practical experience developing interactive dashboards and presenting complex analytical results through visualizations. She learned how to design user-friendly interfaces, communicate insights effectively, and make data more accessible through interactive filters, charts, and performance indicators.
+
+**Yumna (Member F):** Yumna learned how to connect separate machine learning components into one working system, by agreeing an interface contract with the team and building the pipeline from booking inputs to the Random Forest prediction, the K-Means segment and the Gemini briefing. Her main challenge was that Phase 1 had not saved the trained model and some notebooks behaved differently on newer library versions; she handled it by retraining the model with the saved settings and checking it matched the Phase 1 results, and by reviewing every notebook against the handbook before deploying the dashboard with the API key kept in secrets.
+
+
+### Reflection Prompts
+
+The team used these prompts when writing the reflections:
 
 - **Name and role:**
 - **Actual contributions:** Which files or notebook sections did you complete? Include relevant commit or pull request references when available.
