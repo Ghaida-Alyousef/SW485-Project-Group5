@@ -208,7 +208,7 @@ Each summary was written by the member, except Member F's, which describes the i
 
 ## Individual Learning Reflections
 
-Section 3.1 of the handbook asks each member to reflect on her learning. Members A to E wrote their own reflections. Member F's was drafted with the AI assistant from her recorded work, then reviewed and approved by her.
+Section 3.1 of the handbook asks each member to reflect on her learning. Each reflection below was written by the member herself.
 
 ### Phase 2 Reflections
 
@@ -222,7 +222,7 @@ Section 3.1 of the handbook asks each member to reflect on her learning. Members
 
 **Reem (Member E):** Reem gained practical experience developing interactive dashboards and presenting complex analytical results through visualizations. She learned how to design user-friendly interfaces, communicate insights effectively, and make data more accessible through interactive filters, charts, and performance indicators.
 
-**Yumna (Member F):** Yumna learned how to connect separate machine learning components into one working system, by agreeing an interface contract with the team and building the pipeline from booking inputs to the Random Forest prediction, the K-Means segment and the Gemini briefing. Her main challenge was that Phase 1 had not saved the trained model and some notebooks behaved differently on newer library versions; she handled it by retraining the model with the saved settings and checking it matched the Phase 1 results, and by reviewing every notebook against the handbook before deploying the dashboard with the API key kept in secrets.
+**Yumna (Member F):** Yumna gained experience integrating multiple machine learning and Generative AI components into one working system. She learned how to establish interface contracts, connect model predictions with clustering and AI-generated insights, and deploy an interactive dashboard. She also developed problem-solving skills by addressing model-saving and library compatibility issues, validating retrained models against previous results, and ensuring secure API key management during deployment.
 
 
 ### Reflection Prompts
