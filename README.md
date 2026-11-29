@@ -20,7 +20,7 @@ Roles were rotated between the phases, so the member letters differ.
 | ريم العليان | 444203000 | E: Supervised Model 2 and evaluation results | E: Dashboard visual analytics |
 | يمنى سعدالدين بيطار | 444204759 | F: Comparative analysis and final recommendation | F: Lead reviewer and dashboard integration |
 
-The detailed responsibilities, handoffs, deadlines, and learning reflection template for both phases are in [docs/task_distribution.md](docs/task_distribution.md).
+The detailed responsibilities, handoffs, deadlines, each member's Phase 2 contribution, and the learning reflection template for both phases are in [docs/task_distribution.md](docs/task_distribution.md).
 
 ## Project Overview and Motivation
 
@@ -98,7 +98,7 @@ Both models use the same target definition, train/test split, cross-validation f
 | `Supervised_Learning/Phase1_Supervised_Learning.ipynb` | Both models, tuning, evaluation, comparison, and Phase 2 next steps |
 | `Supervised_Learning/evaluation_results/` | Saved metrics, test predictions, cross-validation folds, tuning results, and feature importance for both models |
 | `Supervised_Learning/plots/` | Evaluation plots for both models |
-| `docs/task_distribution.md` | Individual responsibilities, handoffs, deadlines, and learning reflections |
+| `docs/task_distribution.md` | Individual responsibilities, handoffs, deadlines, contributions, and learning reflections |
 
 ## Phase 2 Repository Structure
 

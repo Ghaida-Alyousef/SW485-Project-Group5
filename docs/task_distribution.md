@@ -193,13 +193,41 @@ Roles were rotated from Phase 1, so every member worked on a different component
 | E ↔ F | Dashboard pages and shared data loading | Before deployment |
 | All | Final review and submission | December 3, 2026 |
 
+### Phase 2 Individual Contributions
+
+Each summary was written by the member, except Member F's, which describes the integration and review work recorded in this repository.
+
+| Member | Contribution |
+| --- | --- |
+| A — غلا آل الشيخ (Ghala) | Ghala prepared the dataset, implemented K-Means clustering, evaluated the optimal number of clusters, and calculated the clustering performance metrics. Her work established the foundation for the team's clustering analysis. |
+| B — منار بن دحمان (Manar) | Manar implemented and compared a second clustering algorithm, analyzed the resulting clusters, and developed visualizations and cluster profiles to explain the characteristics and meaning of each group. |
+| C — أميرة السيف (Amira) | Amira selected and configured the Generative AI model, handled API setup and security, and designed and tested the first prompt template using examples from the dataset. |
+| D — غيداء اليوسف (Ghaida) | Ghaida designed and tested the second prompt template, evaluated both templates using qualitative and quantitative metrics, and documented the ethical considerations and limitations of the Generative AI component. |
+| E — ريم العليان (Reem) | Reem developed the interactive dashboard, incorporating scenario sliders, filters, prediction confidence, key visualizations, and executive KPI cards to present the project's findings clearly and effectively. |
+| F — يمنى سعدالدين بيطار (Yumna) | Yumna defined the interface contract, built the pipeline that connects the Random Forest prediction, the K-Means segment and the Gemini briefing in the dashboard, and deployed it on Streamlit Community Cloud. As lead reviewer, she checked every notebook and the repository against the handbook, completed the README, and submits the GitHub link on LMS. |
+
 ## Individual Learning Reflections
 
-Reflections will be written at the end of the project and included in the final report, as required in Section 3.1 of the handbook.
+Section 3.1 of the handbook asks each member to reflect on her learning. Each reflection below was written by the member herself.
 
-### Reflection Template
+### Phase 2 Reflections
 
-Copy this template once for each member and replace the prompts with an individual account:
+**Ghala (Member A):** Through this task, Ghala learned how to prepare and preprocess data for unsupervised learning, implement K-Means clustering, and evaluate clustering quality using different metrics. She also gained a better understanding of how to determine the optimal number of clusters and justify algorithm selection.
+
+**Manar (Member B):** Manar gained experience implementing and comparing clustering algorithms with different assumptions. She learned how to interpret clustering results, evaluate cluster quality, visualize patterns, and translate data into meaningful groups with real-world implications.
+
+**Amira (Member C):** Amira learned how to integrate Generative AI into a project through API configuration and secure key management. She also gained experience in prompt engineering, designing structured prompt templates, and testing how different inputs influence AI-generated responses.
+
+**Ghaida (Member D):** Ghaida developed her understanding of prompt engineering and learned how to evaluate Generative AI outputs using both qualitative and quantitative metrics. She also gained awareness of AI limitations, ethical considerations, and the importance of identifying hallucinations and ensuring reliable responses.
+
+**Reem (Member E):** Reem gained practical experience developing interactive dashboards and presenting complex analytical results through visualizations. She learned how to design user-friendly interfaces, communicate insights effectively, and make data more accessible through interactive filters, charts, and performance indicators.
+
+**Yumna (Member F):** Yumna gained experience integrating multiple machine learning and Generative AI components into one working system. She learned how to establish interface contracts, connect model predictions with clustering and AI-generated insights, and deploy an interactive dashboard. She also developed problem-solving skills by addressing model-saving and library compatibility issues, validating retrained models against previous results, and ensuring secure API key management during deployment.
+
+
+### Reflection Prompts
+
+The team used these prompts when writing the reflections:
 
 - **Name and role:**
 - **Actual contributions:** Which files or notebook sections did you complete? Include relevant commit or pull request references when available.
