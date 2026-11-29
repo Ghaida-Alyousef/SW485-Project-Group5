@@ -115,6 +115,7 @@ Both models use the same target definition, train/test split, cross-validation f
 | `Dashboard/` | Streamlit app: `app.py` (entry point), `pipeline.py` (integration), page modules and `requirements.txt` |
 | `docs/interface_contract.md` | Files and functions each part provides to the dashboard |
 | `.streamlit/` | Dashboard theme and an example secrets file |
+| `docs/screenshots/` | Screenshots of the live dashboard |
 
 ## How to Run
 
@@ -143,7 +144,9 @@ booking inputs ──► Random Forest prediction + confidence ──► K-Means
 
 ## Dashboard
 
-**Live dashboard:** _link to be added after deployment on Streamlit Community Cloud_
+**Live dashboard:** [sw485-project-group5-rtzixegavb3jwep9loxndk.streamlit.app](https://sw485-project-group5-rtzixegavb3jwep9loxndk.streamlit.app/)
+
+The app is hosted on Streamlit Community Cloud. If it has been idle, it may show a short "wake up" screen and take about a minute to load.
 
 ### What the dashboard shows
 
@@ -153,6 +156,34 @@ booking inputs ──► Random Forest prediction + confidence ──► K-Means
 | Scenario Analysis | **The integrated pipeline.** Enter a booking, or load one of the 10,011 held-out test bookings. The page shows the completion probability against the 0.19 threshold, the likelihood tier and three kinds of confidence information: agreement between the 300 trees, the observed completion rate of held-out bookings with a similar score, and the model's test ROC-AUC, precision and recall. It also shows the booking's K-Means segment and a Gemini briefing (T1 or T2) generated from these values. The exact prompt is shown under the briefing. |
 | Key Booking Drivers | Random Forest permutation importance (global), and the observed completion rate for any selected feature |
 | Passenger Segmentation | Segment sizes, completion rates, characteristics heatmap, PCA map and a per-segment profile |
+
+### Screenshots
+
+Taken from the [live dashboard](https://sw485-project-group5-rtzixegavb3jwep9loxndk.streamlit.app/). The Scenario Analysis screenshots use held-out test booking #11278.
+
+**Executive Overview:** KPI summary cards and completion charts, with the sidebar filters.
+
+![Executive Overview](docs/screenshots/1_executive_overview.png)
+
+**Scenario Analysis, step 1:** booking inputs as scenario sliders and selectors. A held-out test booking can be loaded instead.
+
+![Scenario inputs](docs/screenshots/2_scenario_inputs.png)
+
+**Scenario Analysis, steps 2 and 3:** the completion probability against the 0.19 threshold, the confidence metrics and the assigned K-Means segment.
+
+![Prediction, confidence and segment](docs/screenshots/3_scenario_prediction_segment.png)
+
+**Scenario Analysis, step 4:** the Gemini executive briefing (Template 1) generated from the prediction and segment.
+
+![Executive briefing](docs/screenshots/4_scenario_briefing.png)
+
+**Key Booking Drivers:** global Random Forest importance and the observed completion rate for a selected feature.
+
+![Key Booking Drivers](docs/screenshots/5_key_booking_drivers.png)
+
+**Passenger Segmentation:** segment sizes, completion rates and characteristics.
+
+![Passenger Segmentation](docs/screenshots/6_passenger_segmentation.png)
 
 ### How the parts are integrated
 
@@ -176,8 +207,10 @@ The dashboard works without an API key: every chart and prediction is shown, and
 
 ### Deploy on Streamlit Community Cloud
 
-1. Sign in at [share.streamlit.io](https://share.streamlit.io) with a GitHub account that can access this repository.
-2. Choose **Create app**, then **Deploy a public app from GitHub**. Select this repository, the `main` branch and the main file path `Dashboard/app.py`.
+Streamlit Community Cloud can deploy only from a repository where the account has admin rights. The live app is therefore deployed from a fork of this repository (`Yumna152/SW485-Project-Group5`), which is synced with `main` after each merge.
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with a GitHub account that has admin rights on the repository (the owner's account, or a fork).
+2. Choose **Create app**, then **Deploy a public app from GitHub**. Select the repository, the `main` branch and the main file path `Dashboard/app.py`.
 3. Under **Advanced settings**, choose Python 3.12 and paste `GEMINI_API_KEY = "…"` into **Secrets**. The key is stored by Streamlit and never committed to the repository.
 4. Deploy, then put the app URL in the *Live dashboard* line above.
 

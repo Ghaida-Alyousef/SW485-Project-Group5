@@ -99,7 +99,7 @@ This document covers Phase 1 first and then [Phase 2](#phase-2-task-distribution
 | B and C → F | Main exploration insights, preprocessing limitations, and challenges |
 | All → A | Reviewed documentation, actual contribution evidence, and individually written learning reflections |
 
-Suggested result filenames are `model1_metrics.csv`, `model2_metrics.csv`, `model1_predictions.csv`, and `model2_predictions.csv` under `evaluation_results/`. These are planned outputs, not existing results. Prediction files should retain a consistent held-out record identifier so Member F can compare errors on the same records.
+Suggested result filenames are `model1_metrics.csv`, `model2_metrics.csv`, `model1_predictions.csv`, and `model2_predictions.csv` under `evaluation_results/`. These files now exist in `Supervised_Learning/evaluation_results/`. Prediction files should retain a consistent held-out record identifier so Member F can compare errors on the same records.
 
 ## Phase 1 Proposed Internal Schedule
 
@@ -113,7 +113,7 @@ Only the October 22 deadline is specified by the handbook. The dates below are s
 | D and E | Model training, tuning, and saved evaluation results | October 18, 2026 |
 | F | Comparison, error analysis, and recommendation | October 20, 2026 |
 | All; A coordinates | Final review, notebook execution, and documentation | October 21, 2026 |
-| Designated LMS submitter — to be assigned | Submit the GitHub link | October 22, 2026 |
+| Designated LMS submitter | Submit the GitHub link | October 22, 2026 |
 
 Members D and E can prepare model code while preprocessing is underway. Member F can draft comparison criteria early, but performance conclusions depend on actual results.
 
