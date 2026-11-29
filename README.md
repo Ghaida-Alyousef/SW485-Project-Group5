@@ -143,7 +143,9 @@ booking inputs ──► Random Forest prediction + confidence ──► K-Means
 
 ## Dashboard
 
-**Live dashboard:** _link to be added after deployment on Streamlit Community Cloud_
+**Live dashboard:** https://sw485-project-group5-rtzixegavb3jwep9loxndk.streamlit.app/
+
+The app is hosted on Streamlit Community Cloud. If it has been idle, it may show a short "wake up" screen and take about a minute to load.
 
 ### What the dashboard shows
 
@@ -176,8 +178,10 @@ The dashboard works without an API key: every chart and prediction is shown, and
 
 ### Deploy on Streamlit Community Cloud
 
-1. Sign in at [share.streamlit.io](https://share.streamlit.io) with a GitHub account that can access this repository.
-2. Choose **Create app**, then **Deploy a public app from GitHub**. Select this repository, the `main` branch and the main file path `Dashboard/app.py`.
+Streamlit Community Cloud can deploy only from a repository where the account has admin rights. The live app is therefore deployed from a fork of this repository (`Yumna152/SW485-Project-Group5`), which is synced with `main` after each merge.
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with a GitHub account that has admin rights on the repository (the owner's account, or a fork).
+2. Choose **Create app**, then **Deploy a public app from GitHub**. Select the repository, the `main` branch and the main file path `Dashboard/app.py`.
 3. Under **Advanced settings**, choose Python 3.12 and paste `GEMINI_API_KEY = "…"` into **Secrets**. The key is stored by Streamlit and never committed to the repository.
 4. Deploy, then put the app URL in the *Live dashboard* line above.
 
