@@ -193,6 +193,19 @@ Roles were rotated from Phase 1, so every member worked on a different component
 | E ↔ F | Dashboard pages and shared data loading | Before deployment |
 | All | Final review and submission | December 3, 2026 |
 
+### Phase 2 Individual Contributions
+
+Each summary was written by the member, except Member F's, which describes the integration and review work recorded in this repository.
+
+| Member | Contribution |
+| --- | --- |
+| A — غلا آل الشيخ (Ghala) | Ghala prepared the dataset, implemented K-Means clustering, evaluated the optimal number of clusters, and calculated the clustering performance metrics. Her work established the foundation for the team's clustering analysis. |
+| B — منار بن دحمان (Manar) | Manar implemented and compared a second clustering algorithm, analyzed the resulting clusters, and developed visualizations and cluster profiles to explain the characteristics and meaning of each group. |
+| C — أميرة السيف (Amira) | Amira selected and configured the Generative AI model, handled API setup and security, and designed and tested the first prompt template using examples from the dataset. |
+| D — غيداء اليوسف (Ghaida) | Ghaida designed and tested the second prompt template, evaluated both templates using qualitative and quantitative metrics, and documented the ethical considerations and limitations of the Generative AI component. |
+| E — ريم العليان (Reem) | Reem developed the interactive dashboard, incorporating scenario sliders, filters, prediction confidence, key visualizations, and executive KPI cards to present the project's findings clearly and effectively. |
+| F — يمنى سعدالدين بيطار (Yumna) | Yumna defined the interface contract, built the pipeline that connects the Random Forest prediction, the K-Means segment and the Gemini briefing in the dashboard, and deployed it on Streamlit Community Cloud. As lead reviewer, she checked every notebook and the repository against the handbook, completed the README, and submits the GitHub link on LMS. |
+
 ## Individual Learning Reflections
 
 Reflections will be written at the end of the project and included in the final report, as required in Section 3.1 of the handbook.
